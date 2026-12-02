@@ -274,6 +274,25 @@ p{margin:0}
 .hoy-para{margin:0;padding-top:14px;border-top:1px solid var(--linea);font-style:italic;color:var(--crema)}
 .hoy-nota{text-align:center;font-size:.8rem;color:rgba(243,236,224,.5);margin-top:18px}
 @media (max-width:640px){.hoy-tarjeta{grid-template-columns:1fr;text-align:center;padding:26px 20px;gap:18px}}
+
+/* MailerLite: adaptar el formulario al estilo de la web */
+#newsletter .ml-form-embedContainer,#newsletter .ml-form-embedWrapper,#newsletter .ml-form-embedBody,#newsletter .ml-form-successBody{background:transparent!important;border:0!important;box-shadow:none!important;padding:0!important;margin:0!important;max-width:none!important;width:100%!important}
+#newsletter .ml-form-embedContent,#newsletter .ml-form-embedContent h4,#newsletter .ml-form-embedContent p{display:none!important}
+#newsletter .ml-form-successContent h4,#newsletter .ml-form-successContent p{font-family:var(--texto)!important;color:var(--crema)!important;text-align:left!important}
+#newsletter .ml-form-embedContainer form{display:flex!important;flex-wrap:wrap;gap:12px;align-items:stretch;margin:0!important}
+#newsletter .ml-form-formContent{flex:1 1 260px;margin:0!important;padding:0!important}
+#newsletter .ml-form-fieldRow{margin:0!important;padding:0!important}
+#newsletter .ml-form-embedContainer input[type=email],#newsletter .ml-form-embedContainer input[type=text]{width:100%!important;height:52px!important;background:transparent!important;border:1px solid rgba(243,236,224,.35)!important;border-radius:999px!important;color:var(--crema)!important;font-family:var(--texto)!important;font-size:1rem!important;padding:0 22px!important;box-shadow:none!important}
+#newsletter .ml-form-embedContainer input::placeholder{color:rgba(243,236,224,.55)!important}
+#newsletter .ml-form-embedContainer input:focus{border-color:var(--oro)!important;outline:none!important}
+#newsletter .ml-form-embedSubmit{flex:0 0 auto;margin:0!important;padding:0!important;width:auto!important}
+#newsletter .ml-form-embedSubmit button{height:52px!important;width:auto!important;padding:0 28px!important;border-radius:999px!important;background:var(--crema)!important;border:0!important;color:var(--tinta)!important;font-family:var(--texto)!important;font-size:1rem!important;font-weight:500!important;letter-spacing:.02em!important;box-shadow:none!important}
+#newsletter .ml-form-embedSubmit button:hover{background:var(--oro)!important}
+#newsletter .ml-form-embedPermissions,#newsletter .ml-form-checkboxRow{flex-basis:100%;margin:4px 0 0!important}
+#newsletter .ml-form-embedPermissions p,#newsletter .ml-form-checkboxRow label,#newsletter .ml-form-checkboxRow p{font-family:var(--texto)!important;font-size:.8rem!important;color:rgba(243,236,224,.6)!important}
+#newsletter .ml-form-embedContainer a{color:var(--oro)!important}
+#newsletter .news-form{display:flex;align-items:center;min-height:0;padding-top:28px}
+@media (max-width:640px){#newsletter .ml-form-embedSubmit,#newsletter .ml-form-embedSubmit button{width:100%!important}}
 </style>
 
 </head>
