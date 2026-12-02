@@ -1,0 +1,467 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Acompañamiento de proyectos · Maku Davila</title>
+<meta name="description" content="Acompañamiento de proyectos con Maku Davila: prioridades, un plan y próximos pasos.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Old+Standard+TT:ital,wght@0,400;0,700;1,400&family=Spectral:ital,wght@0,300;0,400;0,500;1,300&display=swap">
+<style>
+/* Layout: noche floral. Secciones oscuras; papel crema rasgado solo donde hay que leer o decidir. */
+:root{
+  --noche:#17131C;
+  --noche-2:#221B29;
+  --ciruela:#3B2A4A;
+  --lila:#5B3F6E;
+  --lila-suave:#B5A9BC;
+  --papel:#EFE8DB;
+  --tinta:#2A2230;
+  --crema:#F3ECE0;
+  --oro:#C9A25A;
+  --oro-2:#B88A3E;
+  --mostaza:#E0B24E;
+  --linea:rgba(243,236,224,.18);
+  --display:'Old Standard TT', 'Times New Roman', Georgia, serif;
+  --texto:'Spectral', Georgia, 'Times New Roman', serif;
+  color-scheme:dark;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--noche);color:var(--crema);font-family:var(--texto);font-size:18px;line-height:1.65;font-weight:300}
+a{color:inherit}
+a:focus-visible,button:focus-visible{outline:2px solid var(--oro);outline-offset:3px}
+h1,h2,h3{font-family:var(--display);font-weight:400;line-height:1.08;margin:0;text-wrap:balance}
+p{margin:0}
+.envoltura{max-width:1120px;margin:0 auto;padding-inline:clamp(16px,4vw,32px)}
+.etiqueta{font-family:var(--display);font-size:.8rem;letter-spacing:.24em;text-transform:uppercase;color:var(--oro)}
+.etiqueta.lila{color:var(--lila)}
+.boton{display:inline-flex;align-items:center;gap:12px;min-height:48px;padding:14px 28px;border-radius:999px;text-decoration:none;font-family:var(--display);font-size:1.05rem;transition:transform .2s ease, background .2s ease}
+.boton:hover{transform:translateY(-1px)}
+.boton.oscuro{background:var(--ciruela);color:var(--crema)}
+.boton.oscuro:hover{background:var(--lila)}
+.boton.claro{background:var(--crema);color:var(--ciruela)}
+.boton.linea{border:1px solid var(--crema);color:var(--crema)}
+.boton svg{flex:none}
+.papel{background:var(--papel);color:var(--tinta);box-shadow:0 30px 60px rgba(0,0,0,.45);
+  clip-path:polygon(0% 1.6%,6% .5%,13% 1.5%,21% .3%,29% 1.4%,37% .4%,45% 1.6%,53% .5%,61% 1.4%,69% .3%,77% 1.3%,85% .4%,92% 1.5%,100% .7%,99.3% 12%,100% 25%,99.3% 38%,100% 51%,99.2% 64%,99.9% 77%,99.3% 90%,100% 99.2%,92% 99.5%,84% 98.6%,76% 99.6%,68% 98.7%,60% 99.5%,52% 98.5%,44% 99.6%,36% 98.7%,28% 99.5%,20% 98.6%,12% 99.6%,5% 98.7%,0% 99.4%,.7% 88%,0% 75%,.8% 62%,.1% 49%,.7% 36%,0% 23%,.8% 10%)}
+.adorno{display:block}
+
+/* Encabezado */
+.cabecera{position:absolute;inset:0 0 auto 0;z-index:2;padding-top:env(safe-area-inset-top,0px)}
+.cabecera .envoltura{display:flex;flex-wrap:wrap;gap:12px 24px;justify-content:space-between;align-items:center;padding-block:22px}
+.marca{font-family:var(--display);font-size:1.5rem;text-decoration:none;letter-spacing:.03em}
+.menu{display:flex;flex-wrap:wrap;gap:6px 22px;align-items:center;font-family:var(--display);font-size:1rem}
+.menu a{text-decoration:none;padding-block:8px}
+.menu a:hover{color:var(--oro)}
+
+/* Portada */
+.portada{position:relative;padding-block:150px 110px;background:linear-gradient(rgba(23,19,28,.2),rgba(23,19,28,.6)),url(fondo.jpg) center top/cover no-repeat}
+.portada .papel{max-width:780px;margin:0 auto;padding:clamp(44px,6vw,72px) clamp(22px,5vw,56px);text-align:center;display:flex;flex-direction:column;align-items:center;gap:22px}
+.portada h1{font-size:clamp(3rem,9vw,5.6rem);line-height:1}
+.portada .bajada{font-size:clamp(1.1rem,2.4vw,1.3rem);max-width:540px;color:var(--tinta)}
+.puertas{display:flex;flex-wrap:wrap;gap:14px;justify-content:center;margin-top:6px}
+.puertas .boton.borde{border:1px solid var(--ciruela);color:var(--ciruela)}
+@media (max-width:700px){
+  .portada{padding-top:190px;background:linear-gradient(rgba(23,19,28,.25) 0,rgba(23,19,28,.6) 380px,var(--noche) 560px),url(fondo.jpg) center top/230% auto no-repeat;background-color:var(--noche)}
+}
+
+/* Bloques comunes */
+.bloque{padding-block:clamp(72px,10vw,110px)}
+.bloque.alterno{background:var(--noche-2)}
+.cabeza{display:flex;flex-direction:column;gap:14px;max-width:680px}
+.cabeza h2{font-size:clamp(2.2rem,5vw,3.2rem)}
+.cabeza p{color:var(--lila-suave);font-size:1.1rem}
+.columnas{display:flex;flex-wrap:wrap;gap:48px 64px;align-items:flex-start}
+.columnas>*{min-width:0}
+
+/* Terapia floral: lista */
+.lista{flex:999 1 460px;display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:0 32px;font-size:1.15rem;line-height:1.4}
+.lista div{padding-block:17px;border-bottom:1px solid var(--linea)}
+.lista+.nota{margin-top:18px}
+.columnas .cabeza{flex:1 1 300px}
+
+/* Pasos */
+.pasos{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:32px;margin-top:44px;padding:0;list-style:none}
+.pasos li{display:flex;flex-direction:column;gap:8px;border-top:1px solid rgba(201,162,90,.55);padding-top:20px}
+.pasos .num{font-family:var(--display);font-size:2rem;color:var(--oro);line-height:1}
+.pasos strong{font-family:var(--display);font-weight:700;font-size:1.15rem}
+.pasos span{color:var(--lila-suave)}
+
+/* Flor de la semana */
+.flor-cab{display:flex;flex-wrap:wrap;gap:16px;justify-content:space-between;align-items:flex-end}
+.flechas{display:flex;gap:10px}
+.flechas button{width:48px;height:48px;border-radius:999px;border:1px solid var(--crema);background:transparent;color:var(--crema);cursor:pointer;display:grid;place-items:center}
+.flechas button:hover{background:rgba(243,236,224,.08)}
+.flor{margin-top:28px;padding:clamp(36px,5vw,56px) clamp(22px,5vw,48px);display:flex;flex-wrap:wrap;gap:36px;align-items:center}
+.flor-dibujo{flex:0 1 300px;min-width:0;max-width:100%}
+.flor-dibujo img{display:block;width:100%;height:auto;aspect-ratio:4/5;object-fit:cover;border-radius:160px 160px 6px 6px;box-shadow:0 14px 30px rgba(42,34,48,.18)}
+/* Frases a mano, inspiradas en láminas pintadas */
+.banda{padding-block:clamp(56px,8vw,88px);text-align:center;position:relative;overflow:hidden}
+.banda.kraft{background:#C9B48F;color:#3B2A1E;background-image:radial-gradient(rgba(255,255,255,.18) 1px,transparent 1.5px),radial-gradient(rgba(60,40,20,.12) 1px,transparent 1.5px);background-size:7px 7px,11px 11px;background-position:0 0,3px 5px}
+.banda.noche{background:var(--noche)}
+.mano{font-family:'Amatic SC','Old Standard TT',cursive;font-weight:700;font-size:clamp(2.6rem,8vw,5rem);line-height:1;letter-spacing:.02em;margin:0;text-wrap:balance}
+.banda.kraft .mano{color:#5A3E1E}
+.banda.noche .mano{color:var(--mostaza)}
+.chispas{display:block;margin:0 auto 14px}
+.cita{max-width:760px;margin:0 auto;display:flex;flex-direction:column;gap:18px;align-items:center}
+.cita blockquote{margin:0;font-family:var(--display);font-style:italic;font-size:clamp(1.4rem,3.4vw,2.1rem);line-height:1.4;color:var(--crema);text-wrap:balance}
+.cita figcaption{font-size:.95rem;color:var(--lila-suave);letter-spacing:.06em}
+.como-grid{display:flex;flex-wrap:wrap;gap:40px 56px;align-items:center;margin-top:36px}
+.como-grid .pasos{flex:999 1 420px;min-width:0;margin-top:0;grid-template-columns:repeat(auto-fit,minmax(min(100%,240px),1fr));row-gap:36px}
+.como-foto{flex:0 1 320px;min-width:0;max-width:100%;margin:0 auto}
+.como-foto img{display:block;width:100%;height:auto;aspect-ratio:2/3;object-fit:cover;border-radius:6px;transform:rotate(-2deg);box-shadow:0 20px 40px rgba(0,0,0,.45);border:8px solid var(--papel)}
+.flor-texto{flex:999 1 320px;min-width:0;display:flex;flex-direction:column;gap:12px}
+.flor-texto .nombre{font-family:var(--display);font-size:clamp(2.4rem,6vw,3.4rem);line-height:1}
+.flor-texto .frase{font-style:italic;font-size:1.35rem;line-height:1.45;color:var(--lila);max-width:520px}
+.puntos{display:flex;margin-left:-12px}
+.puntos button{width:44px;height:44px;border:0;background:transparent;cursor:pointer;display:grid;place-items:center;padding:0}
+.puntos button span{display:block;height:8px;width:8px;border-radius:999px;background:#B5A9BC;transition:width .25s ease,background .25s ease}
+.puntos button[aria-current="true"] span{width:26px;background:var(--ciruela)}
+.flor-texto,.flor-dibujo{transition:opacity .35s ease}
+.desvanece{opacity:0}
+
+/* Precio */
+.precio{padding-block:clamp(90px,12vw,130px);background:linear-gradient(rgba(23,19,28,.55),rgba(23,19,28,.35)),url(fondo.jpg) center bottom/cover no-repeat}
+.precio .papel{max-width:620px;margin:0 auto;padding:clamp(48px,6vw,64px) clamp(22px,5vw,44px);text-align:center;display:flex;flex-direction:column;align-items:center;gap:14px}
+.precio .monto{font-family:var(--display);font-weight:700;font-size:clamp(3.6rem,11vw,6rem);line-height:1;color:var(--ciruela);font-variant-numeric:tabular-nums}
+.precio .incluye{font-size:1.25rem;line-height:1.5}
+.precio .envio{font-style:italic;color:var(--lila)}
+
+/* Proyectos */
+.lema{font-family:var(--display);font-size:clamp(2.2rem,5.4vw,3.6rem);line-height:1.08;max-width:860px;text-wrap:balance}
+.lema em{color:var(--oro);font-style:italic}
+.perfiles{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:0 32px;margin-top:40px}
+.perfiles div{padding-block:18px;border-top:1px solid var(--linea);font-size:1.1rem}
+.formatos{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:24px;margin-top:44px}
+.formato{border:1px solid rgba(201,162,90,.45);border-radius:6px;padding:30px 28px;display:flex;flex-direction:column;gap:10px}
+.formato h3{font-size:2rem}
+.formato .plazo{font-family:var(--display);font-size:.85rem;letter-spacing:.2em;text-transform:uppercase;color:var(--oro)}
+.formato p{color:var(--lila-suave)}
+.frases{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:0 36px;margin-top:36px}
+.frases p{font-family:var(--display);font-style:italic;font-size:1.25rem;line-height:1.4;padding-block:18px;border-top:1px solid var(--linea)}
+.cierre-frases{margin-top:28px;font-size:1.15rem;color:var(--oro);max-width:640px}
+.resultados{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:28px;margin-top:36px}
+.resultados div,.porque div{display:flex;flex-direction:column;gap:6px;border-top:1px solid rgba(201,162,90,.55);padding-top:18px}
+.resultados strong,.porque strong{font-family:var(--display);font-weight:700;font-size:1.15rem}
+.resultados span,.porque span{color:var(--lila-suave)}
+.porque{flex:999 1 460px;display:flex;flex-direction:column;gap:24px}
+.formato .para{color:var(--crema)}
+.formato-unico{margin-top:36px;flex-direction:row;flex-wrap:wrap;gap:28px 56px;padding:clamp(28px,4vw,44px)}
+.formato-unico h3{font-size:clamp(2.2rem,5vw,3rem)}
+.fu-izq{flex:1 1 300px;min-width:0;display:flex;flex-direction:column;gap:10px}
+.fu-der{flex:1 1 280px;min-width:0;display:flex;flex-direction:column;gap:6px;border-left:1px solid rgba(201,162,90,.35);padding-left:clamp(0px,3vw,40px)}
+.formato-unico ul{font-size:1.1rem}
+@media (max-width:640px){.fu-der{border-left:0;padding-left:0;border-top:1px solid rgba(201,162,90,.35);padding-top:20px}}
+.formato ul{margin:6px 0 0;padding-left:1.1em;color:var(--lila-suave)}
+.formato li{padding-block:2px}
+.precio h2{text-align:center}
+.tarifas{margin-top:44px;display:flex;flex-direction:column;gap:18px}
+.tarifas-grilla{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:20px}
+.tarifas-grilla div{display:flex;flex-direction:column;gap:4px;border-top:1px solid rgba(201,162,90,.55);padding-top:16px}
+.t-nombre{font-family:var(--display);font-size:1.15rem}
+.t-monto{font-family:var(--display);font-weight:700;font-size:2.4rem;line-height:1.1;color:var(--crema);font-variant-numeric:tabular-nums}
+.t-nota{color:var(--lila-suave);font-size:.95rem}
+
+/* Las 38 flores */
+.filtros{display:flex;flex-wrap:wrap;gap:10px;margin-top:28px}
+.filtros button{min-height:44px;padding:8px 18px;border-radius:999px;border:1px solid var(--linea);background:transparent;color:var(--crema);font-family:var(--display);font-size:.95rem;cursor:pointer}
+.filtros button[aria-pressed="true"]{background:var(--crema);color:var(--ciruela);border-color:var(--crema)}
+.galeria{display:grid;grid-template-columns:repeat(auto-fill,minmax(160px,1fr));gap:18px;margin-top:28px;padding:0;list-style:none}
+.tarjeta{display:flex;flex-direction:column;gap:8px}
+.tarjeta .marco{aspect-ratio:1/1;border-radius:90px 90px 6px 6px;overflow:hidden;background:var(--noche-2);border:1px solid var(--linea);display:grid;place-items:center}
+.tarjeta .marco img{width:100%;height:100%;object-fit:cover;display:block}
+.tarjeta .vacio{color:var(--lila-suave);opacity:.7}
+.tarjeta strong{font-family:var(--display);font-weight:400;font-size:1.1rem;line-height:1.2}
+.tarjeta span{font-size:.85rem;color:var(--lila-suave);line-height:1.3}
+
+/* Juego: sacá tu flor */
+.juego{text-align:center;display:flex;flex-direction:column;align-items:center;gap:26px}
+.juego .cabeza{align-items:center;max-width:620px}
+.mesa{perspective:1400px;width:min(300px,78vw);aspect-ratio:2/3}
+.carta{position:relative;width:100%;height:100%;transform-style:preserve-3d;transition:transform .9s cubic-bezier(.2,.7,.2,1)}
+.carta.girada{transform:rotateY(180deg)}
+.cara{position:absolute;inset:0;backface-visibility:hidden;-webkit-backface-visibility:hidden;border-radius:14px;overflow:hidden;box-shadow:0 24px 50px rgba(0,0,0,.5)}
+.dorso{background:radial-gradient(circle at 50% 50%,#3B2A4A 0,#221B29 70%);border:1px solid rgba(201,162,90,.6);display:grid;place-items:center}
+.dorso::before{content:"";position:absolute;inset:12px;border:1px solid rgba(201,162,90,.45);border-radius:8px}
+.frente{transform:rotateY(180deg);background:var(--papel);color:var(--tinta);display:flex;flex-direction:column}
+.frente .carta-dibujo{height:58%;background:#EFE8DB;border-bottom:1px solid #D9CFBF}.frente .carta-dibujo img{width:100%;height:100%;object-fit:cover;display:block}
+.frente .txt{flex:1;padding:14px 16px 16px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:6px}
+.frente .g{font-family:var(--display);font-size:.7rem;letter-spacing:.2em;text-transform:uppercase;color:var(--lila)}
+.frente .n{font-family:var(--display);font-size:1.6rem;line-height:1.05}
+.frente .f{font-style:italic;font-size:1rem;line-height:1.35;color:var(--lila)}
+.juego-botones{display:flex;flex-wrap:wrap;gap:12px;justify-content:center}
+.juego button.boton{border:0;cursor:pointer}
+.aviso-juego{font-size:.9rem;color:var(--lila-suave);max-width:520px}
+@media (prefers-reduced-motion:reduce){.carta{transition:none}}
+.aclaracion{margin-top:18px;color:var(--lila-suave);font-size:.95rem;font-style:italic}
+
+/* Sobre mí */
+.sobre{display:flex;flex-wrap:wrap;gap:48px;align-items:center}
+.retrato{flex:1 1 280px;max-width:380px;aspect-ratio:4/5;border-radius:200px 200px 8px 8px;background:var(--noche-2);border:1px solid var(--linea);display:grid;place-items:center;text-align:center;padding:24px;color:var(--lila-suave);font-size:.95rem}
+.sobre-texto{flex:999 1 420px;min-width:0;display:flex;flex-direction:column;gap:18px;max-width:640px}
+.sobre-texto h2{font-size:clamp(2.2rem,5vw,3.2rem)}
+.sobre-texto p{font-size:1.12rem}
+
+/* Próximamente */
+.proximo{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:24px}
+.proximo div{display:flex;flex-direction:column;gap:8px;padding-top:18px;border-top:1px solid var(--linea)}
+.proximo h3{font-size:1.8rem}
+.proximo p{color:var(--lila-suave)}
+
+/* Contacto */
+.contacto{text-align:center;display:flex;flex-direction:column;align-items:center;gap:22px}
+.contacto h2{font-size:clamp(2.4rem,6vw,3.8rem)}
+.contacto p{color:var(--lila-suave);max-width:560px;font-size:1.12rem}
+.datos{display:flex;flex-wrap:wrap;gap:10px 28px;justify-content:center;font-family:var(--display);color:var(--crema)}
+.datos span{user-select:all}
+.pie{border-top:1px solid var(--linea)}
+.pie .envoltura{display:flex;flex-wrap:wrap;gap:16px 32px;justify-content:space-between;padding-block:32px 44px;font-size:.92rem;color:var(--lila-suave)}
+.pie p{max-width:620px}
+
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{transition:none!important}}
+.creditos{margin-top:14px;font-size:12px;opacity:.8;text-align:left;max-width:720px;margin-left:auto;margin-right:auto}.creditos summary{cursor:pointer;text-align:center}.creditos ul{columns:2;column-gap:28px;padding-left:18px;margin:10px 0}.creditos li{margin:0 0 4px;break-inside:avoid}@media(max-width:640px){.creditos ul{columns:1}}
+.portada.sub{padding-block:140px 90px}.portada.sub h1{font-size:clamp(2.8rem,8vw,4.6rem)}
+.servicios{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:24px;margin-top:36px}
+.servicios .formato{text-decoration:none}
+.servicios .formato:hover{border-color:var(--oro)}
+.servicios .ver{margin-top:6px;font-family:var(--display);color:var(--oro)}
+.menu a[aria-current="page"]{color:var(--oro)}
+.recorrido{gap:18px}.recorrido p{font-size:1.12rem}
+.zona{display:flex;flex-wrap:wrap;gap:8px;align-items:center;justify-content:center;font-family:var(--display);font-size:.95rem}
+.zona span{margin-right:4px;opacity:.8}
+.zona button{min-height:40px;padding:6px 16px;border-radius:999px;border:1px solid currentColor;background:transparent;color:inherit;font:inherit;cursor:pointer;opacity:.75}
+.zona button[aria-pressed="true"]{opacity:1;background:var(--ciruela);border-color:var(--ciruela);color:var(--crema)}
+.tarifas .zona{justify-content:flex-start;color:var(--crema)}
+.tarifas .zona button[aria-pressed="true"]{background:var(--crema);border-color:var(--crema);color:var(--ciruela)}
+[data-zonas][hidden]{display:none!important}
+
+[hidden]{display:none!important}
+.pasos-proy{margin-top:40px}
+.intro-foto{display:flex;flex-wrap:wrap;gap:40px 56px;align-items:center}
+.intro-foto img{flex:1 1 340px;min-width:0;max-width:520px;width:100%;height:auto;border-radius:6px;box-shadow:0 20px 40px rgba(0,0,0,.45)}
+.intro-foto p{flex:1 1 360px;min-width:0}
+/* Portada sin cuadro */
+.portada{background:linear-gradient(rgba(23,19,28,.55),rgba(23,19,28,.78)),url(fondo.jpg) center top/cover no-repeat}
+.portada .papel{background:transparent;box-shadow:none;clip-path:none;color:var(--crema)}
+.portada .papel .etiqueta{color:var(--oro)}
+.portada .bajada{color:var(--crema)}
+.portada .papel h1{text-shadow:0 2px 24px rgba(0,0,0,.45)}
+.portada .boton.oscuro{background:var(--crema);color:var(--ciruela)}
+.portada .boton.oscuro:hover{background:#fff}
+.portada .puertas .boton.borde{border-color:var(--crema);color:var(--crema)}
+@media (max-width:700px){.portada{background:linear-gradient(rgba(23,19,28,.5) 0,rgba(23,19,28,.75) 380px,var(--noche) 560px),url(fondo.jpg) center top/230% auto no-repeat;background-color:var(--noche)}}
+@media (max-width:700px){.portada{padding-top:150px;padding-bottom:40px}}
+
+/* Letra de títulos: Crayon Libre (GGBotNet, CC0) */
+@font-face{font-family:'Crayon Libre';src:url(fonts/crayon-libre.woff2) format('woff2');font-display:swap}
+:root{--display:'Spectral',Georgia,'Times New Roman',serif}
+.marca,h1,h2,h3,.flor-texto .nombre,.frente .n,.pasos .num,.precio .monto,.t-monto{font-family:'Crayon Libre','Spectral',Georgia,serif;font-weight:400}
+.etiqueta,.formato .plazo{font-weight:500}
+.pasos strong,.t-nombre,.tarjeta strong{font-weight:600}
+.menu,.boton,.filtros button,.zona{font-weight:400}
+
+.camino{flex:999 1 420px;min-width:0;list-style:none;margin:0;padding:0;position:relative}
+.camino li{position:relative;display:grid;grid-template-columns:56px 1fr;gap:22px;padding-bottom:34px}
+.camino li:last-child{padding-bottom:0}
+.camino{--zz:56px}
+.camino li:nth-child(even){margin-left:var(--zz)}
+.camino li:not(:last-child)::before{content:"";position:absolute;top:60px;bottom:0;border:0 dotted rgba(201,162,90,.75)}
+.camino li:nth-child(odd):not(:last-child)::before{left:27px;width:var(--zz);border-left-width:2px;border-bottom-width:2px;border-bottom-left-radius:28px}
+.camino li:nth-child(even):not(:last-child)::before{left:calc(27px - var(--zz));width:var(--zz);border-right-width:2px;border-bottom-width:2px;border-bottom-right-radius:28px}
+.camino li{padding-bottom:40px}
+@media (max-width:640px){.camino{--zz:28px}}
+.camino .nodo{width:56px;height:56px;border-radius:50%;display:grid;place-items:center;color:var(--oro);border:1px solid rgba(201,162,90,.6);background:rgba(201,162,90,.08)}
+.camino .etapa{display:block;font-size:.75rem;letter-spacing:.18em;text-transform:uppercase;color:var(--oro);margin:4px 0 4px}
+.camino strong{display:block;margin-top:12px;font-family:'Crayon Libre','Spectral',Georgia,serif;font-weight:400;font-size:1.45rem;line-height:1.2;color:var(--crema)}
+.camino div>span:last-child{display:block;margin-top:4px;color:var(--lila-suave)}
+.camino-proy{max-width:640px;margin:40px auto 8px}
+</style>
+
+</head>
+<body>
+<header class="cabecera">
+  <div class="envoltura">
+    <a class="marca" href="index.html">Maku Davila</a>
+    <nav class="menu" aria-label="Principal">
+      <a href="terapia-floral.html">Terapia floral</a>
+      <a href="proyectos.html" aria-current="page">Acompañamiento de proyectos</a>
+      <a href="descargas.html">Descargas</a>
+      <a href="index.html#sobre-mi">Sobre mí</a>
+      <a href="#conversar">Conversar</a>
+    </nav>
+  </div>
+</header>
+
+<main>
+  <section class="portada sub">
+    <div class="envoltura">
+      <div class="papel">
+        <span class="etiqueta lila">Online · a tu ritmo</span>
+        <h1>Acompañamiento de proyectos</h1>
+        <p class="bajada">Te ayudo a pasar de la idea a un plan.</p>
+        <div class="puertas"><a class="boton oscuro" href="https://wa.me/5492236715519?text=Hola%20Maku%2C%20quiero%20contarte%20sobre%20mi%20proyecto" target="_blank" rel="noopener"><svg width="24" height="24" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 20 L5.3 16.2 A8 8 0 1 1 8 18.8 Z" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"/><path d="M9.2 8.6 C9.2 11.5 12 14.6 15.2 14.8 L16 13.4 L14.4 12.6 L13.6 13.4 C12.4 12.9 11.2 11.7 10.8 10.6 L11.6 9.8 L10.8 8.2 Z" fill="currentColor"/></svg> Contame tu proyecto</a><a class="boton linea" href="#sacar-mensaje">Sacá tu mensaje</a></div>
+      </div>
+    </div>
+  </section>
+
+  <section id="proyectos" class="bloque">
+    <div class="envoltura">
+      <p style="max-width:760px;font-size:clamp(1.2rem,2.6vw,1.45rem);line-height:1.55">Trabajo con terapeutas, talleristas, emprendimientos y proyectos de todo tipo. Mi experiencia viene de la gestión de proyectos, la atención al cliente y las ventas, y me certifiqué en Gestión de Proyectos con Google. En paralelo, fui haciendo mi recorrido holístico. Por eso puedo entender lo que querés transmitir y, al mismo tiempo, ayudarte a organizar lo necesario para que funcione.</p>
+    </div>
+  </section>
+
+  <section class="bloque alterno" aria-labelledby="llegaste-titulo">
+    <div class="envoltura">
+      <div class="cabeza"><h2 id="llegaste-titulo">Lo que suelo escuchar</h2></div>
+      <div class="frases" role="list">
+        <p role="listitem">“Hace meses que le doy vueltas a esta idea.”</p>
+        <p role="listitem">“Sé lo que quiero transmitir, pero todavía no encuentro la forma.”</p>
+        <p role="listitem">“Tengo muchas posibilidades y me cuesta ver cuál es el próximo paso.”</p>
+        <p role="listitem">“Necesito ordenar todo lo que tengo en la cabeza.”</p>
+        <p role="listitem">“Tengo claro el propósito, pero me falta estructura.”</p>
+      </div>
+      <p class="cierre-frases">Si alguna de estas frases también es tuya, contame en qué estás.</p>
+    </div>
+  </section>
+
+  <section class="bloque" aria-labelledby="cambia-titulo">
+    <div class="envoltura">
+      <div class="cabeza"><h2 id="cambia-titulo">Qué te llevás</h2></div>
+      <div class="resultados">
+        <div><strong>Prioridades claras</strong><span>Sabés qué hacer primero y qué puede esperar.</span></div>
+        <div><strong>Un plan que puedas cumplir</strong><span>Etapas y fechas que entran en tu semana.</span></div>
+        <div><strong>Procesos escritos</strong><span>Cómo atendés, cobrás y hacés seguimiento, anotado para no arrancar de cero cada vez.</span></div>
+        <div><strong>Una forma de contarlo</strong><span>Palabras simples para explicar qué hacés y a quién ayudás.</span></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="bloque alterno" aria-labelledby="formatos-titulo">
+    <div class="envoltura">
+      <div class="cabeza"><h2 id="formatos-titulo">Cómo te acompaño</h2></div>
+      <article class="formato formato-unico">
+        <div class="fu-izq">
+          <span class="plazo">A tu ritmo · online</span>
+          <h3>Te acompaño en tu proceso</h3>
+          <p class="para">Primero ordenamos lo que tenés en la cabeza. Después nos seguimos viendo mientras avanzás, el tiempo que necesites.</p>
+        </div>
+      </article>
+        <ol class="camino camino-proy">
+          <li><span class="nodo"><svg width="24" height="24" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 18.5 5.2 15A7.5 7.5 0 1 1 8 17.6Z" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"/><path d="M8.5 11h7M8.5 13.5h4.5" stroke="currentColor" stroke-width="1.4" stroke-linecap="round"/></svg></span><div><strong>Contame</strong><span>Me contás tu proyecto: qué querés hacer, qué ya tenés y qué te está frenando.</span></div></li>
+          <li><span class="nodo"><svg width="24" height="24" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 6h14M5 12h10M5 18h6" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg></span><div><strong>Ordenamos</strong><span>Ponemos en limpio todo lo que tenés en la cabeza y elegimos por dónde empezar.</span></div></li>
+          <li><span class="nodo"><svg width="24" height="24" viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="5" width="16" height="15" rx="2" fill="none" stroke="currentColor" stroke-width="1.5"/><path d="M4 10h16M9 3v4M15 3v4" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/><path d="m9 14.5 2 2 4-4" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></span><div><strong>Planificamos</strong><span>Armamos un plan con pasos y tiempos que entren en tu semana.</span></div></li>
+          <li><span class="nodo"><svg width="24" height="24" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 20v-9" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/><path d="M12 12C12 8 9 6 5 6c0 4 3 6 7 6ZM12 10c0-3 2.5-5 6-5 0 3.5-2.5 5-6 5Z" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"/></svg></span><div><strong>Avanzamos</strong><span>Nos seguimos viendo mientras avanzás y vamos ajustando lo que haga falta.</span></div></li>
+        </ol>
+      <p class="aclaracion">No hay paquetes cerrados. Cada cuánto nos vemos lo decidimos al empezar.</p>
+      <div class="tarifas" aria-labelledby="tarifas-titulo">
+        <span class="etiqueta" id="tarifas-titulo">Encuentros de 1 hora</span>
+        <div class="zona" role="group" aria-label="Ver precios para">
+          <span>Precios para</span>
+          <button type="button" data-z="ar">Argentina</button>
+          <button type="button" data-z="eu">España y Europa</button>
+          <button type="button" data-z="ot">Otro país</button>
+        </div>
+        <div class="tarifas-grilla">
+          <div><span class="t-nombre">Encuentro suelto</span><span class="t-monto" data-ar="$45.000" data-eu="€45" data-ot="US$45">$45.000</span><span class="t-nota">por encuentro</span></div>
+          <div><span class="t-nombre">Quincenal</span><span class="t-monto" data-ar="$80.000" data-eu="€80" data-ot="US$80">$80.000</span><span class="t-nota">por mes · 2 encuentros</span></div>
+          <div><span class="t-nombre">Semanal</span><span class="t-monto" data-ar="$150.000" data-eu="€150" data-ot="US$150">$150.000</span><span class="t-nota">por mes · 4 encuentros</span></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="bloque alterno" id="sacar-mensaje" aria-labelledby="mensaje-titulo">
+    <div class="envoltura juego">
+      <div class="cabeza">
+        <span class="etiqueta">Un juego</span>
+        <h2 id="mensaje-titulo">Sacá tu mensaje</h2>
+        <p>Pensá en tu proyecto y tocá el botón. Te sale un mensaje al azar.</p>
+      </div>
+      <div class="mesa">
+        <div class="carta" id="carta">
+          <div class="cara dorso" aria-hidden="true">
+            <svg width="140" height="180" viewBox="0 0 140 180"><circle cx="70" cy="90" r="46" fill="none" stroke="#C9A25A" stroke-width="1"/><text x="70" y="95" text-anchor="middle" font-family="Old Standard TT, Georgia, serif" font-size="13" letter-spacing="3" fill="#C9A25A">MENSAJES</text></svg>
+          </div>
+          <div class="cara frente" aria-live="polite">
+            <div id="carta-foto" class="carta-dibujo"></div>
+            <div class="txt"><span class="g">Tu mensaje</span><span class="n" id="carta-nombre"></span><span class="f" id="carta-frase"></span></div>
+          </div>
+        </div>
+      </div>
+      <div class="juego-botones">
+        <button type="button" class="boton claro" id="sacar">Sacar mi mensaje</button>
+        <a class="boton linea" id="carta-wa" href="https://wa.me/5492236715519" target="_blank" rel="noopener" hidden>Charlemos de tu proyecto</a>
+      </div>
+    </div>
+  </section>
+
+  <section id="conversar" class="bloque alterno">
+    <div class="envoltura contacto">
+      <span class="etiqueta">Conversar</span>
+      <h2>Escribime</h2>
+      <p>Para reservar una consulta floral o para charlar sobre tu proyecto, mandame un WhatsApp.</p>
+      <a class="boton claro" href="https://wa.me/5492236715519" target="_blank" rel="noopener">
+        <svg width="24" height="24" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 20 L5.3 16.2 A8 8 0 1 1 8 18.8 Z" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"/><path d="M9.2 8.6 C9.2 11.5 12 14.6 15.2 14.8 L16 13.4 L14.4 12.6 L13.6 13.4 C12.4 12.9 11.2 11.7 10.8 10.6 L11.6 9.8 L10.8 8.2 Z" fill="currentColor"/></svg>
+        Enviar mensaje
+      </a>
+      <div class="datos">
+        <span>+54 9 223 671-5519</span>
+        <span>macarena.davila@gmail.com</span>
+        <a href="https://instagram.com/makudavila" target="_blank" rel="noopener">@makudavila</a>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer class="pie">
+  <div class="envoltura">
+    <p>La terapia floral es un acompañamiento complementario. No diagnostica ni reemplaza tratamientos médicos ni psicológicos.<br>Fotos de flores: Wikimedia Commons, licencias Creative Commons.</p>
+    <details class="creditos"><summary>Créditos de fotos</summary><ul><li>Agrimony (<i>Agrimonia eupatoria</i>): autor sin dato, CC BY-SA 3.0</li><li>Aspen (<i>Populus tremula</i>): T. Kebert, CC BY-SA 4.0</li><li>Beech (<i>Fagus sylvatica f. purpurea</i>): Evelyn Simak, CC BY-SA 2.0</li><li>Centaury (<i>Centaurium erythraea</i>): Krzysztof Ziarnek, Kenraiz, CC BY-SA 4.0</li><li>Cerato (<i>Ceratostigma willmottianum</i>): Wouter Hagens, CC BY-SA 3.0</li><li>Cherry Plum (<i>Prunus cerasifera</i>): Jörg Hempel, CC BY-SA 3.0 DE</li><li>Chestnut Bud (<i>Aesculus hippocastanum</i>): Krzysztof Ziarnek, Kenraiz, CC BY-SA 4.0</li><li>Chicory (<i>Cichorium intybus</i>): Ввласенко, CC BY-SA 3.0</li><li>Elm (<i>Ulmus procera</i>): Rosser1954, CC BY-SA 4.0</li><li>Gentian (<i>Gentianella amarella</i>): Ana Burgess, CC BY-SA 2.0</li><li>Gorse (<i>Ulex europaeus</i>): Fernando Losada Rodríguez, CC BY-SA 4.0</li><li>Holly (<i>Ilex aquifolium</i>): Krzysztof Ziarnek, Kenraiz, CC BY-SA 4.0</li><li>Honeysuckle (<i>Lonicera caprifolium</i>): Krzysztof Ziarnek, Kenraiz, CC BY-SA 4.0</li><li>Hornbeam (<i>Carpinus betulus</i>): Krzysztof Ziarnek, Kenraiz, CC BY-SA 4.0</li><li>Mustard (<i>Sinapis arvensis</i>): Paweł Ryszawa, CC BY-SA 4.0</li><li>Oak (<i>Quercus robur</i>): Roberto Flogaus-Fausto, CC BY 4.0</li><li>Olive (<i>Olea europaea</i>): Didier Descouens, licencia CC, ver Commons</li><li>Rock Rose (<i>Helianthemum nummularium</i>): Uoaei1, licencia CC, ver Commons</li><li>Star of Bethlehem (<i>Ornithogalum umbellatum</i>): H. Zell, CC BY-SA 3.0</li><li>Sweet Chestnut (<i>Castanea sativa</i>): Georg Slickers, CC BY-SA 4.0</li><li>Vine (<i>Vitis vinifera</i>): Ernest Niedermann – VIEX, CC BY-SA 3.0</li><li>Walnut (<i>Juglans regia</i>): Martin Ehrensberger, CC0 (dominio público)</li><li>Wild Oat (<i>Bromus ramosus</i>): Leo Michels, CC0 (dominio público)</li><li>Wild Rose (<i>Rosa canina</i>): Ввласенко, CC BY-SA 3.0</li><li>Willow (<i>Salix alba subsp. vitellina</i>): Pancrat, licencia CC, ver Commons</li></ul><p>Resto de las flores: Wikimedia Commons, licencias Creative Commons.</p><p>Fondo: collage propio hecho con fotos de esta lista (CC BY-SA 4.0). Foto del frasco: propia.</p></details>
+    <span>Maku Davila · © 2026</span>
+  </div>
+</footer>
+
+
+<script>
+(function(){
+  var KEY='maku-zona', zona='ot';
+  try{var tz=Intl.DateTimeFormat().resolvedOptions().timeZone||'';
+    if(/^America\/(Argentina|Buenos_Aires)/.test(tz)) zona='ar';
+    else if(/^(Europe\/|Atlantic\/(Canary|Madeira|Azores))/.test(tz)) zona='eu';}catch(e){}
+  try{var g=localStorage.getItem(KEY); if(g==='ar'||g==='eu'||g==='ot') zona=g;}catch(e){}
+  function aplicar(z){
+    document.querySelectorAll('[data-'+'ar]').forEach(function(el){var v=el.getAttribute('data-'+z); if(v!==null) el.textContent=v;});
+    document.querySelectorAll('[data-zonas]').forEach(function(el){el.hidden=el.getAttribute('data-zonas').split(' ').indexOf(z)===-1;});
+    document.querySelectorAll('.zona button').forEach(function(b){b.setAttribute('aria-pressed',b.getAttribute('data-z')===z?'true':'false');});
+  }
+  document.querySelectorAll('.zona button').forEach(function(b){b.addEventListener('click',function(){var z=b.getAttribute('data-z'); try{localStorage.setItem(KEY,z);}catch(e){} aplicar(z);});});
+  aplicar(zona);
+})();
+</script>
+<script>
+(function(){
+  var M=[["Empezar", "Hoy es un gran día para dar el primer paso. Lo demás se va acomodando en el camino.", "gorse"], ["Escuchar", "Tu intuición sabe hacia dónde ir. Date un momento para escucharla.", "chicory"], ["Avanzar", "Ya estás en movimiento. Cada paso, por chico que sea, te acerca.", "larch"], ["Pedir", "Hay personas con ganas de ayudarte. Animate a pedir y vas a ver lo que llega.", "honeysuckle"], ["Soltar", "Al dejar ir lo que pesa, se abre lugar para lo nuevo.", "clematis"], ["Dar forma", "Tu idea tiene todo para crecer. Está lista para tomar forma.", "star-of-bethlehem"], ["Foco", "Cuando ponés tu energía en una sola cosa, todo empieza a fluir.", "cerato"], ["Descanso", "Descansar también te hace avanzar. Volvés con más claridad y más fuerza.", "olive"], ["Compartir", "Contar tu proyecto abre puertas. Alguien está esperando escucharlo.", "heather"], ["Entusiasmo", "Eso que te entusiasma es tu mejor guía. Seguilo.", "mustard"], ["Cerrar", "Cada cosa que terminás te da impulso para lo que viene.", "water-violet"], ["Tu camino", "Tu camino es único y tiene su propio ritmo. Vas bien.", "wild-rose"], ["Ordenar", "Cuando ordenás tus ideas, aparecen respuestas que ya estaban ahí.", "centaury"], ["Simpleza", "Lo simple es poderoso. Muchas veces el mejor camino es el más sencillo.", "rock-rose"], ["Coraje", "Tenés más fuerza de la que imaginás. El paso que venís pensando está a tu alcance.", "vervain"], ["Paciencia", "Todo lo que estás sembrando está creciendo, aunque todavía no se vea.", "cherry-plum"], ["Confianza", "Ya tenés lo que necesitás para empezar. Confiá en lo que sabés.", "impatiens"], ["Celebrar", "Mirá todo lo que ya lograste. Es mucho, y es solo el comienzo.", "wild-oat"]];
+  var carta=document.getElementById('carta'),btn=document.getElementById('sacar'),wa=document.getElementById('carta-wa');
+  var foto=document.getElementById('carta-foto'),n=document.getElementById('carta-nombre'),f=document.getElementById('carta-frase');
+  var ultima=-1,ocupado=false;
+  var quieto=window.matchMedia&&window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  function mostrar(){
+    var k; do{k=Math.floor(Math.random()*M.length);}while(k===ultima); ultima=k;
+    var x=M[k];
+    foto.innerHTML='<img src="img/'+x[2]+'.jpg" alt="" loading="lazy">';
+    n.textContent=x[0]; f.textContent=x[1];
+    wa.href='https://wa.me/5492236715519?text='+encodeURIComponent('Hola Maku, en tu web me salió el mensaje "'+x[0]+'" y quiero charlar sobre mi proyecto.');
+    carta.classList.add('girada'); wa.hidden=false; btn.textContent='Sacar otro mensaje'; ocupado=false;
+  }
+  btn.addEventListener('click',function(){
+    if(ocupado)return; ocupado=true;
+    if(carta.classList.contains('girada')&&!quieto){carta.classList.remove('girada');setTimeout(mostrar,900);}else{mostrar();}
+  });
+
+  if(location.hash==='#sacar-mensaje'){setTimeout(function(){btn.click();},900);}
+})();
+</script>
+</body>
+</html>
