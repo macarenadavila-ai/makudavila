@@ -533,9 +533,9 @@ els.forEach(function(el){el.classList.add('aparece');io.observe(el);});})();
 (function(){var f=document.getElementById('news');if(!f)return;var m=document.getElementById('nl-msg'),b=f.querySelector('button'),i=f.querySelector('input');
 f.addEventListener('submit',function(e){e.preventDefault();m.className='nl-msg';
  if(!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(i.value.trim())){m.textContent='Revisá que el mail esté bien escrito.';i.focus();return;}
- b.disabled=true;b.textContent='Enviando…';var d=new FormData(f);d.append('ml-submit','1');d.append('anticsrf','true');
- fetch('https://assets.mailerlite.com/jsonp/2476830/forms/191559707197966235/subscribe',{method:'POST',body:d})
- .then(function(r){return r.json();}).then(function(j){if(j&&j.success){f.reset();m.className='nl-msg ok';m.textContent='¡Gracias! Te mandé un mail para confirmar tu suscripción.';}else{throw 0;}})
+ b.disabled=true;b.textContent='Enviando…';
+ fetch('/api/suscribir',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({email:i.value.trim()})})
+ .then(function(r){return r.json();}).then(function(j){if(j&&j.ok){f.reset();m.className='nl-msg ok';m.textContent='¡Listo! Ya estás en la lista. Gracias por sumarte.';}else{throw 0;}})
  .catch(function(){m.textContent='No se pudo enviar. Probá de nuevo en un rato o escribime por WhatsApp.';})
  .then(function(){b.disabled=false;b.textContent='Quiero enterarme';});});})();
 </script>
